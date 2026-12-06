@@ -1,0 +1,24 @@
+[project]
+name = "mlops-model-service"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "cs168898", email = "samuelyew98@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dvc>=3.67.1",
+    "fastapi>=0.165.2",
+    "mlflow>=3.18.0",
+    "scikit-learn>=1.9.1",
+    "skops>=0.16.0",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+mlops-model-service = "mlops_model_service:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
