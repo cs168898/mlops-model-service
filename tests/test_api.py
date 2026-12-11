@@ -30,3 +30,8 @@ def test_predict_invalid_negative_value():
     }
     res = client.post("/predict", json=payload)
     assert res.status_code == 422
+
+def test_metrics_endpoint():
+    res = client.get("/metrics")
+    assert res.status_code == 200
+    assert "iris_predictions_total" in res.text

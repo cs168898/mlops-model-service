@@ -1,9 +1,21 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
+from prometheus_client import Counter
+from prometheus_fastapi_instrumentator import Instrumentator
 import numpy as np
 import skops.io as sio
 
 app = FastAPI(title="Iris MLOps Prediction API", version="1.0.0")
+
+# Expose standard HTTP metrics (latency, request count, 4xx/5xx) at /metrics
+Instrumentator().instrument(app).expose(app)
+
+# Custom ML metric: track prediction distribution by species
+PREDICTION_COUNTER = Counter(
+    "iris_predictions_total",
+    "Total number of Iris predictions made",
+    ["species"],
+)
 
 # Load the model once at startup (not on every request)
 model = sio.load(
@@ -32,7 +44,10 @@ def predict(features: IrisFeatures):
     ]])
     pred_idx = int(model.predict(X)[0])
     probs = model.predict_proba(X)[0].tolist()
+    species_name = SPECIES[pred_idx]
 
+    # Increment custom prometheus counter for this predficted class
+    PREDICTION_COUNTER.labels(species=species_name).inc()
     return {
         "prediction_id": pred_idx,
         "species": SPECIES[pred_idx],

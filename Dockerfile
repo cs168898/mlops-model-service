@@ -3,7 +3,7 @@ FROM python:3.12-slim
 WORKDIR /app
 
 # Install only runtime serving dependencies
-RUN pip install --no-cache-dir fastapi uvicorn numpy scikit-learn skops
+RUN pip install --no-cache-dir fastapi uvicorn numpy scikit-learn skops prometheus-fastapi-instrumentator
 
 COPY app.py .
 COPY models/iris_model.skops ./models/iris_model.skops
