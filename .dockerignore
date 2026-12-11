@@ -1,0 +1,8 @@
+# .dockerignore: Prevents Docker from sending heavy local folders (.venv/, mlruns/, data/) into the build context, speeding up builds.
+.venv/
+.git/
+.dvc/
+mlruns/
+mlflow.db
+data/
+__pycache__/
