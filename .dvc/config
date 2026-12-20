@@ -1,4 +1,4 @@
 [core]
-    remote = localstore
-['remote "localstore"']
-    url = /tmp/dvcstore
+    remote = s3store
+['remote "s3store"']
+    url = s3://mlops-model-service-dvc-b9e7735e/dvcstore

@@ -12,4 +12,8 @@ wheels/
 mlruns/
 mlflow.db
 
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
 reports/
