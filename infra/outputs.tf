@@ -10,3 +10,8 @@ output "ecr_repository_url" {
   description = "ecr url for pushing docker images"
 
 }
+
+output "github_actions_role_arn" {
+  value       = aws_iam_role.github_actions_ecr.arn
+  description = "IAM Role ARN for GitHub Actions OIDC login"
+}
