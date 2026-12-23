@@ -12,6 +12,6 @@ variable "project_name" {
 
 variable "github_repo" {
   type        = string
-  default     = "cs168898/mlops-model-service"
-  description = "Github repository in owner/repo format allowed to assume the oidc role"
+  default     = "cs168898@135582318/mlops-model-service@1489924166"
+  description = "GitHub repository in immutable owner@id/repo@id format"
 }
