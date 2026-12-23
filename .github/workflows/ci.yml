@@ -41,7 +41,7 @@ jobs:
 
       - name: Run container smoke test
         run: |
-          docker run -d --rm -p 8000:8000 --name test-model-api mlops-model-api:ci
+          docker run -d -p 8000:8000 --name test-model-api mlops-model-api:ci
           
           # wait for up to 15 seconds for the /health to become ready
           for i in $(seq 1 15); do
@@ -83,7 +83,7 @@ jobs:
         env:
           # steps.login-ecr refers back to the step with an id: login-ecr, then get its output that
           # contains the ECR domain URL containing the account id. 
-          ECR_REGISTERY: ${{steps.login-ecr.outputs.registry}} 
+          ECR_REGISTRY: ${{steps.login-ecr.outputs.registry}} 
           ECR_REPOSITORY: mlops-model-service
           IMAGE_TAG: ${{github.sha}}
         run: |
